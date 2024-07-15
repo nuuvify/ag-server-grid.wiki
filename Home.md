@@ -20,7 +20,8 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
       ![image](https://github.com/user-attachments/assets/1db5bd7c-eca2-4e98-a319-38babc0745de)
 
   **Resultado depois de configurar o Headers:**
-   ![image](https://github.com/user-attachments/assets/243a5741-b326-41ce-985f-d6184aa9b1aa)
+
+      ![image](https://github.com/user-attachments/assets/243a5741-b326-41ce-985f-d6184aa9b1aa)
 
    ## 2- Body Table
    Para renderizar o tbody do ag-grid é necessário realizar os seguintes passos:

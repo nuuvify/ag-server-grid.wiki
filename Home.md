@@ -20,38 +20,46 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
       ![image](https://github.com/user-attachments/assets/1db5bd7c-eca2-4e98-a319-38babc0745de)
 
   **Resultado depois de configurar o Headers:**
-
-      ![image](https://github.com/user-attachments/assets/243a5741-b326-41ce-985f-d6184aa9b1aa)
+     
+![image](https://github.com/user-attachments/assets/8c857c2c-5dc4-45aa-9e00-8909df1c3539)
 
    ## 2- Body Table
-   Para renderizar o tbody do ag-grid é necessário realizar os seguintes passos:
+   Para renderizar o tbody do ag-server-grid é necessário realizar os seguintes passos:
   * Implemente a interface igualando os campos com os campos que vem do back-end:
-  ![image.png](/.attachments/image-2f0c90db-8dc5-49ef-b477-b59009266a8b.png) ![image.png](/.attachments/image-1c1572c5-e4ca-4b76-83bc-96db0b4b0dc2.png)
+
+    ![image](https://github.com/user-attachments/assets/9277765d-ac52-4e86-b571-db880045e02b) ![image](https://github.com/user-attachments/assets/b40e3724-9248-4a89-bc00-54e635ed1b8d)
   * Declare uma váriavel com o tipo de interface que acabamos de criar:
-  ![image.png](/.attachments/image-d509ec9b-55b1-48e3-a452-1cc300516704.png)
- * Chame essa váriavel dentro da tag ag-grid-angular:
-  ![image.png](/.attachments/image-df986b37-0410-45ad-990e-ede9931cebff.png)
+
+       ![image](https://github.com/user-attachments/assets/c9af2dac-3fc8-4529-b125-16a5439a392a)
+
+ * Chame essa váriavel dentro da tag `<datatable-server></datatable-server>`:
+  
+    ![image](https://github.com/user-attachments/assets/fc69d88a-de3a-479b-ab4a-1c7b1a269951)
+
   * Dentro da váriavel columnDefs que declaramos anteriormente, declare os campos em field para 
     que os valores que vem do backend sejam reconhecidos pelo componente:
-  ![image.png](/.attachments/image-ca2e78f3-4c54-46e4-bf75-ac951e38b913.png)
-  * Para carregar os valores que vem do endPoint é necessário usar o (gridReady) qué é declarado no componente ag-grid-angular como mostra no exemplo:
-![image.png](/.attachments/image-0b7de74c-c1c7-4e1f-8fa9-475c441e4ebd.png)
-![image.png](/.attachments/image-0c368955-8401-462e-9cca-8c2e23493e3e.png)
+  
+     ![image](https://github.com/user-attachments/assets/42821729-c54c-4434-b6b5-3eb26eb58420)
  
 **Resultado depois de fazer a configuração do tbody:**
-![image.png](/.attachments/image-522fd183-5dad-4f20-ac6a-97997530bdb4.png)
+![image](https://github.com/user-attachments/assets/50571f89-adf3-4dce-9ac3-2e94aa00d4fd)
 
- ##**3 - Edição de registros**
-   * Dentro da tag ag-grid-angular acrescente o `[editType]="'fullRow'"` e também em [defaultColDef] a configuração `editable: true` para habilitar a edição e editar em todos os campos dando duplo click na linha
-  ![image.png](/.attachments/image-9ce26f97-2286-4b06-a7f8-e10d50ac6bc2.png)  
-**Resultado depois de colocar a configuração para editar a linha:**
-![image.png](/.attachments/image-a6e02c88-24b5-421e-b2b4-d642010d2da6.png)
 
-## **4 - Pegar valores da linha editada dentro da propria tabela**
-  * Faça o import da interface `RowValueChangedEvent`
-    ![image.png](/.attachments/image-afc8b3bf-97c2-4b32-a52a-41ae9960a373.png)
+ ## 3 - Edição de registros
+   * Dentro da tag `<datatable-server></datatable-server>` acrescente o `[editable]="true"` para habilitar o botão de edição em todos os registros da tabela:
+  
+   ![image](https://github.com/user-attachments/assets/72491469-836d-4e58-82d9-4462f1bab09b)
+  
+**Resultado depois de ativar a configuração editable=true :**
+ 
+ ![image](https://github.com/user-attachments/assets/137ff582-a968-4a3c-aaf5-c6b5b2c9e1b3)
+
+
+## **4 - Pegar valores da linha do botão editar da tabela**
   * Crie um método para pegar os valores da linha editada como mostra no exemplo:
-    ![image.png](/.attachments/image-e04d61e0-55e1-4112-8719-96ed99890976.png)
+    
+     ![image](https://github.com/user-attachments/assets/18c1102b-ad8f-4a10-80a8-cae8b2cc6113)
+
   * Declare na tag `ag-grid-angular` o método que acabamos de criar:
     ![image.png](/.attachments/image-32bcb9f9-ea1d-4745-a241-ebe6d1d9cad4.png)
 
@@ -108,6 +116,3 @@ como demonstrado no exemplo a seguir:
   ![image.png](/.attachments/image-53e178ca-ad88-4ac0-8d14-fc6b711efc2e.png)
   -    Quando apertamos o botão para traduzir para o Inglês:
 ![image.png](/.attachments/image-86151350-8609-4fb1-9f57-34049e857050.png)
-## 7- Mais Informações:
-  Para usar outras funções que o componente ag-grid oferece, acesse a documentação disponivel no link abaixo:
-   https://ag-grid.com/angular-data-grid/getting-started/

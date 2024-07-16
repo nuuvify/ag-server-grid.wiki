@@ -145,5 +145,82 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
 Obs: O botão **Export CSV** gera o arquivo apenas com as informações que estão na tela, caso precise gerar o arquivo com todos os registros da base de dados, opte sempre fazer pelo back-end.
 
 ## 10 - Paginação Server Side:
+* Para ativar a paginação basta ir até a tag `<datatable-server></datatable-server>` e acrescentar o `[pagination]="true"`
+![image](https://github.com/user-attachments/assets/29922bca-cb62-4c88-ad76-7aebc0b63bf6)
+* Implemente essa variáveis:
+
+  `
+    public pager: any = {};
+    public totalCount!: number;
+    public totalPages: number = 0;
+    public recordsPerPage: number = 5;
+    public currentPageNumber: number = 0;
+    public totalRecordsCount: number = 0; 
+  `
+
+   **Exemplo:**
+  
+   ![image](https://github.com/user-attachments/assets/dc7a5b56-e2a6-483b-8606-bf0fde13363a)
+ * Implemente o método next(event:number) e dentro do método chame seu método de listagem passando o valor recebido para ir para a página seguinte. **Siga o exemplo:**
+ 
+   ![image](https://github.com/user-attachments/assets/6c2ab575-4926-49f7-abc8-41ed77916922)
+
+   Chame o método next dentro da tag `<datatable-server></datatable-server>`:
+   
+   ![image](https://github.com/user-attachments/assets/d120168b-2bd3-4de8-aa9c-9b08db8badaa)
+
+* Implemente o método prev(event:number) e dentro do método chame seu método de listagem passando o valor recebido para ir para a página anterior. **Siga o exemplo:**
+
+   ![image](https://github.com/user-attachments/assets/274a4ca2-f808-4201-b553-1448d1236548)
+
+    Chame o método prev dentro da tag `<datatable-server></datatable-server>`:
+
+   ![image](https://github.com/user-attachments/assets/c9ce69b4-ded2-4e25-babc-203d345b063c)
+
+*  Declare o `[pager]="pager"` dentro da tag `<datatable-server></datatable-server>`
+   
+   ![image](https://github.com/user-attachments/assets/b3cef75a-8d4a-428c-9d0c-9d74bb6218c1)
+
+* Chame o `(setPage)="pager = $event"` dentro da tag `<datatable-server></datatable-server>`:
+  
+   ![image](https://github.com/user-attachments/assets/89f20daa-14d3-41a1-8cb0-84aa7d8e1021)
+
+* Implemente o método getNumberPage(event:number) e dentro do método chame seu método de listagem passando o valor recebido para ir para a página escolhida. **Siga o exemplo:**
+   
+  ![image](https://github.com/user-attachments/assets/09c3b0d0-473d-4ed8-8ee0-b9e6c206c3fe)
+
+  Chame este método dentro da tag `<datatable-server></datatable-server>`
+   
+  ![image](https://github.com/user-attachments/assets/67603ecf-be54-402b-acbb-9db1cc12a962)
+
+   **Resultado do Funcionamento dos botões:** 
+  
+  ![image](https://github.com/user-attachments/assets/d904734f-0235-4c47-b2b1-22daff500044)
+
+ * Para que a paginação funcione corretamente, faça a importação das interface de configuração de paginação:
+   
+   ![image](https://github.com/user-attachments/assets/17db0a81-8fea-41bd-993d-bccf0e694b70)
+
+ * Crie o método de configurações no código para passar ao componente para que seja possível processar a informação da página:
+  
+       configPag(): ConfigPagination {
+         return {
+           totalPages: this.totalPages,
+           totalRecordsCount: this.totalRecordsCount,
+           recordsPerPage: this.recordsPerPage,
+           currentPageNumber: this.currentPageNumber
+        }}
+* Chame `configPag` dentro da tag `<datatable-server></datatable-server>` :
+  
+  ![image](https://github.com/user-attachments/assets/0c8a8530-b6d9-45aa-a9b0-df7a3199dd97)
+
+ 
+Depois de fazer toda a configuração da paginação, você verá um resultado como esse:
+
+  ![image](https://github.com/user-attachments/assets/03303c4f-55b2-479e-b2f1-e4c18c2f0f66)
+
+
+
+
 
  

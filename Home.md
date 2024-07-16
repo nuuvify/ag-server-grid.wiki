@@ -128,4 +128,9 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
 ## 8 - Formatação de Datas:
   Não é necessário fazer nenhuma configuração para formatar a data, pois o componente tem inteligência para identificar o formato de uma data e o formato de uma string. Sendo assim quando for identificado uma data, o componente irá formatar automaticamente:
 ![image](https://github.com/user-attachments/assets/0e99cd01-cbfc-46dd-9fb5-f75fd4916612)
+ ## 9 - Exportar tabela para CSV:
+    Basta ir no HTML e acionar na tag  como demonstrado no exemplo abaixo:
+![image](https://github.com/user-attachments/assets/322e2c2b-e11c-46ba-b5dc-5d16aa5b97b0)
+
+
  

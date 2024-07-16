@@ -261,6 +261,6 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
          expect(cellElements[4].textContent).toEqual("Excluir");
         });
 
-** Obs:** Estes valores são fictícios, trocar conforme a sua tabela e seu teste unitário.
+ **Obs:** Estes valores são fictícios, trocar conforme a sua tabela e seu teste unitário.
 
  

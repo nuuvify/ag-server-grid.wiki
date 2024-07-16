@@ -45,15 +45,15 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
 ![image](https://github.com/user-attachments/assets/50571f89-adf3-4dce-9ac3-2e94aa00d4fd)
 
 
- ## 3 - Edição de registros
-   * Dentro da tag `<datatable-server></datatable-server>` acrescente o `[editable]="true"` para habilitar o botão de edição em todos os registros da tabela:
+ ## 3 - Ativação do Botão "Editar" ou "Excluir" registros
+   * Dentro da tag `<datatable-server></datatable-server>` acrescente o `[editable]="true"` ou  [deletable]="true" para habilitar o botão de editar/excluir em todos os registros da tabela:
   
-   ![image](https://github.com/user-attachments/assets/72491469-836d-4e58-82d9-4462f1bab09b)
-  
-**Resultado depois de ativar a configuração editable=true :**
- 
- ![image](https://github.com/user-attachments/assets/137ff582-a968-4a3c-aaf5-c6b5b2c9e1b3)
+   ![image](https://github.com/user-attachments/assets/fe307fb4-a55e-4884-8824-b348874c169c)
 
+  
+**Resultado depois de ativar a configuração `[editable]="true"` ou  `[deletable]="true"` :**
+ 
+   ![image](https://github.com/user-attachments/assets/9944695e-1319-4b92-878c-46e9ff990473)
 
 ## **4 - Pegar valores da linha do botão editar da tabela**
   * Crie um método para pegar os valores da linha editada como mostra no exemplo:
@@ -219,8 +219,48 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
 
   ![image](https://github.com/user-attachments/assets/03303c4f-55b2-479e-b2f1-e4c18c2f0f66)
 
+## 11 - Testes Unitários:
+  
+* Exemplo de teste unitário para testar os campos definidos no Header da tabela:
+   
+    
+        it('should have expected column headers', () => {
+           usersServiceSpy.listUsers.and.returnValue(of(listaDeUsers));
+           component.listaUsuarios();
+           fixture.detectChanges();
 
+          const elm = fixture.nativeElement;
+          const grid = elm.querySelector('datatable-server');
+          const headers = grid.querySelectorAll('#cat-table-header tr th');
+          const headerTexts = Array.from(headers).map((header: any) => header.textContent.trim());
 
+          expect(headerTexts).toEqual(['ID', 'Nome' ,'Cliente', 'User ID' ,'Excluir']);
+        });
 
+* Exemplo de teste unitário para testar se os valores da tabela estão conforme o esperado e verificar se a tabela está sendo carregada corretamente:
+        
+        it('the grid cells should be as expected', async () => {
+
+           usersServiceSpy.listUsers.and.returnValue(of(listaDeUsers));
+           component.listaUsuarios();
+           fixture.detectChanges();
+
+          const cellElements = fixture.nativeElement.querySelectorAll('#cat-table-body tr td');
+
+         expect(cellElements.length).toEqual(10);
+
+         expect(cellElements[0].textContent).toEqual("012b576j-9211-25348-wr31-v52fh831880m5");
+         expect(cellElements[1].textContent).toEqual("value_test");
+         expect(cellElements[2].textContent).toEqual("012b576j-9211-25348-wr31-v52fh831880m5");
+         expect(cellElements[3].textContent).toEqual('PAAAAAAAAAAAA');
+         expect(cellElements[4].textContent).toEqual("Excluir");
+         expect(cellElements[5].textContent).toEqual("012b576j-9211-25348-wr31-v52fh831880m5");
+         expect(cellElements[6].textContent).toEqual("value_test");
+         expect(cellElements[7].textContent).toEqual("012b576j-9211-25348-wr31-v52fh831880m5");
+         expect(cellElements[8].textContent).toEqual('PAAAAAAAAAAAA');
+         expect(cellElements[4].textContent).toEqual("Excluir");
+        });
+
+** Obs:** Estes valores são fictícios, trocar conforme a sua tabela e seu teste unitário.
 
  

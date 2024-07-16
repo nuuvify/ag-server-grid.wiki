@@ -60,59 +60,60 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
     
      ![image](https://github.com/user-attachments/assets/18c1102b-ad8f-4a10-80a8-cae8b2cc6113)
 
-  * Declare na tag `ag-grid-angular` o método que acabamos de criar:
-    ![image.png](/.attachments/image-32bcb9f9-ea1d-4745-a241-ebe6d1d9cad4.png)
+  * Declare na tag `<datatable-server></datatable-server>`  (getRowSelect) e chame o método que acabamos de criar:
+    
+     ![image](https://github.com/user-attachments/assets/ac8efce4-82c7-47dd-a547-8b63919f91e8)
+
 
   **Resultado depois de fazer a configuração:**
-    ![image.png](/.attachments/image-06bbf809-db06-4ce5-a02f-63d4b351a3bb.png)
-## 5- Ativação do scrool lateral:
-* Em `[defaultColDef]` acresente o `minWidth`.
-* Na tag ag-grid-angular acrescente `[sideBar]=true` como demonstrado no exemplo a seguir:
+    
+![image](https://github.com/user-attachments/assets/6e759e55-4390-444a-99e6-297e4e37646c)
 
-![image.png](/.attachments/image-5bd1f0d1-9ba1-4196-bc03-3d1b850e0a68.png)
-
-**Resultado depois da configuração:** **Scrool Ativado**
-![image.png](/.attachments/image-6f1414b7-266e-4610-92b0-2e2f8702f082.png)
-## 6 - Tradução do Header da tabela ag-grid com ngx-translate de acordo com o idioma escolhido:  
+## 5 - Tradução do Header da tabela ag-server-grid com ngx-translate de acordo com o idioma escolhido:  
 
 * Faça a importação do `TranslateModule` e do `TranslateService` no componente:
 
-  ![image.png](/.attachments/image-d1f9b0bc-3c8d-4ff8-a4a4-900ca28be846.png)
+  
+   ![image](https://github.com/user-attachments/assets/956d108f-cdfa-4ccb-a38d-aed9bf16a64f)
+
 * Declare `TranslateModule` em imports dentro do componente:
 
-  ![image.png](/.attachments/image-540da220-b6c1-48c0-ad23-8494e0f82f52.png)
-* Declare `private translate: TranslateService`  dentro do contrutor:
+   ![image](https://github.com/user-attachments/assets/2db56a10-2c7c-4c2c-b193-0378eaa9c129)
 
-  ![image.png](/.attachments/image-682fe049-7f96-49ca-b12a-faf3d8abef75.png)
-* Declare `this.translate.onLangChange`  para indentificar a atualização dentro do método do contrutor:
+* Declare `private translate: TranslateService`  dentro do construtor:
 
-  ![image.png](/.attachments/image-5315a65e-3aff-4176-b332-946937ba60e7.png)
-   
- 
-```
-this.translate.onLangChange.subscribe(() => {
-      this.gridApi.refreshHeader();
-    })
-```
+   ![image](https://github.com/user-attachments/assets/b2881750-5c49-4774-b42a-e821253588f4)
 
   
-* Dentro da variavel columnDefs que já declaramos nos passos anteriores, coloque a propriedade 
-  `headerValueGetter` e chame um método que vamos criar no próximo passo e não esqueça de colocar o `.bind(this)`
-como demonstrado no exemplo a seguir:
-![image.png](/.attachments/image-307b00b9-5964-46b8-8029-b80f906b039e.png)
+* Dentro da variável columnDefs que já declaramos nos passos anteriores, coloque a propriedade 
+  `headerValueGetter` e chame um método que vamos criar no próximo passo. como demonstrado no exemplo a seguir:
+ 
+  ![image](https://github.com/user-attachments/assets/ce9bec3b-1a47-4a50-9268-b0ee2b79dbb3)
+
 
 * crie o método `localizeHeader()` como na imagem:
-![image.png](/.attachments/image-3c601c31-2379-4ebc-81e8-9d360a71fa41.png)
+ ![image](https://github.com/user-attachments/assets/2f750c4a-e2dc-4181-9eb2-23c723021080)
+
 * Declare dentro do arquivo de tradução as chaves field que tem no columnDefs:
- ![image.png](/.attachments/image-0834eaf9-5b36-4eb7-94c8-47b267c7426c.png) ![image.png](/.attachments/image-2248a847-0123-41c2-a989-d1583f63a337.png)
+ 
+![image](https://github.com/user-attachments/assets/78680360-8c94-4614-85b3-de8b56678288)![image](https://github.com/user-attachments/assets/93eabcb8-078e-455e-a1e2-4be1c3afb9b9)
+
 * E passe o nome do JSON para que o serviço translate possa encontrar a tradução especifica e concatene com  a varivel headerIdentifier como mostra no exemplo:
- ![image.png](/.attachments/image-79c17dc1-2d95-41e1-a312-08275e126a54.png)
- ![image.png](/.attachments/image-ace10aeb-d675-473a-8991-a25df42dbabc.png)
- ![image.png](/.attachments/image-5d7079d7-45af-4663-9d58-65c8a9f4d1a0.png)
+ 
+ ![image](https://github.com/user-attachments/assets/9c28a3cc-1c72-4203-978c-5ac3f8015c07)
+
+ 
+ ![image](https://github.com/user-attachments/assets/4bf5be78-7a17-470c-8332-c81f3e4b225d)
+
 * Retorne o valor recuperado que está dentro da variavel `headerIdentifier` usando o `this.translate.instant(headerIdentifier)`:
- ![image.png](/.attachments/image-87a9cada-53d9-4a69-a994-805337cd7c33.png)
+ 
+ ![image](https://github.com/user-attachments/assets/7322848c-05c0-43dc-8f22-6f9c901259d1)
+
   **Resultado depois de fazer a configuração:**
   -    Quando apertamos o botão para traduzir para o Português:
-  ![image.png](/.attachments/image-53e178ca-ad88-4ac0-8d14-fc6b711efc2e.png)
+  
+ ![image](https://github.com/user-attachments/assets/777d3ad2-56a0-4c19-83b3-019636831ec0)
+
   -    Quando apertamos o botão para traduzir para o Inglês:
-![image.png](/.attachments/image-86151350-8609-4fb1-9f57-34049e857050.png)
+ 
+ ![image](https://github.com/user-attachments/assets/1473ea03-78fe-4c5e-998c-14f89d90465f)

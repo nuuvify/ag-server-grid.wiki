@@ -144,5 +144,6 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
 
 Obs: O botão **Export CSV** gera o arquivo apenas com as informações que estão na tela, caso precise gerar o arquivo com todos os registros da base de dados, opte sempre fazer pelo back-end.
 
+## 10 - Paginação Server Side:
 
  

@@ -77,22 +77,22 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
   * Para pegar a linha selecionada com ação excluir, coloque na tag `<datatable-server></datatable-server>` a propriedade `(getRowExcluir)="excluir($event)"`
   
    
-    ![image](https://github.com/user-attachments/assets/b7401f40-e619-4b29-bf5f-df77df74ba32)
+   ![image](https://github.com/user-attachments/assets/b7401f40-e619-4b29-bf5f-df77df74ba32)
 
-   
-    ![image](https://github.com/user-attachments/assets/5388b96a-ea78-49d4-b84c-10207b4abbd7)
 
-  **Resultado depois de fazer a configuração:**
+   ![image](https://github.com/user-attachments/assets/5388b96a-ea78-49d4-b84c-10207b4abbd7)
+
+ **Resultado depois de fazer a configuração:**
    
-   ![image](https://github.com/user-attachments/assets/0a7d270b-aac4-4ced-992d-fb96250c0593)
+  ![image](https://github.com/user-attachments/assets/0a7d270b-aac4-4ced-992d-fb96250c0593)
 
    * Caso deseje selecionar uma lista para excluir basta clicar **Ctrl + click** nas linhas desejadas 
      
-     ![image](https://github.com/user-attachments/assets/3b766e25-1724-4002-84fa-294d9b0483c5)
+   ![image](https://github.com/user-attachments/assets/3b766e25-1724-4002-84fa-294d9b0483c5)
     
    * Ou apertar **Ctrl + Shift + click** e marcar até a linha atual:
      
-     ![image](https://github.com/user-attachments/assets/8d601dd2-db54-4cd6-912d-2c28f3e348d1)
+   ![image](https://github.com/user-attachments/assets/8d601dd2-db54-4cd6-912d-2c28f3e348d1)
 
    * Para pegar a lista de itens selecionados coloque na tag `<datatable-server></datatable-server>` a propriedade `(getListExcluir)="listExcluir($event)"`
        
@@ -113,9 +113,11 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
 
    ![image](https://github.com/user-attachments/assets/21a007bf-28d4-4cf3-874e-2415d0329f41)
 
-     **Resultado depois de fazer a configuração:**
-
-     ![image](https://github.com/user-attachments/assets/fda83482-7e6a-4dda-b224-002c861141af)
+  **Resultado depois de fazer a configuração:**
+ 
+   
+   ![image](https://github.com/user-attachments/assets/4cdc201b-3909-421c-858f-0f7906b4dffa)
+ 
     
    * Caso necessite pegar  uma lista selecionada para fazer outro tipo de ação, basta colocar na tag `<datatable-server></datatable-server>`
       `(getListSelect)="getList($event)"`  o evento será disparado assim que as linha forem selecionadas:
@@ -125,9 +127,10 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
      ![image](https://github.com/user-attachments/assets/be365b4e-60e4-4d67-9047-c50efea7073b)
 
     
-    **Resultado depois de fazer a configuração:**
+ **Resultado depois de fazer a configuração:**
 
-     ![image](https://github.com/user-attachments/assets/b34ac1b2-bb07-4cf7-afca-bbe77fa26cda)
+  
+  ![image](https://github.com/user-attachments/assets/b7434faf-3452-4808-ae46-c5e225bfd5fc)
 
 ## 5 - Tradução do Header da tabela ag-server-grid com ngx-translate de acordo com o idioma escolhido:  
 

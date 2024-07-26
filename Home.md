@@ -287,5 +287,3 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
         });
 
  **Obs:** Estes valores são fictícios, trocar conforme a sua tabela e seu teste unitário.
-
- 

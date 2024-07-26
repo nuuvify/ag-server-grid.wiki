@@ -404,4 +404,4 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
           }
         }
     
- *Obs: O resultado será semelhante ao estilo dos botões da tabela  
+ **Obs:** O resultado será semelhante ao estilo dos botões da tabela  

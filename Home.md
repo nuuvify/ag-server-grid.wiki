@@ -42,34 +42,70 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
      ![image](https://github.com/user-attachments/assets/42821729-c54c-4434-b6b5-3eb26eb58420)
  
 **Resultado depois de fazer a configuração do tbody:**
-![image](https://github.com/user-attachments/assets/50571f89-adf3-4dce-9ac3-2e94aa00d4fd)
+  ![image](https://github.com/user-attachments/assets/50571f89-adf3-4dce-9ac3-2e94aa00d4fd)
 
 
  ## 3 - Ativação do Botão "Editar" ou "Excluir" registros
-   * Dentro da tag `<datatable-server></datatable-server>` acrescente o `[editable]="true"` ou  [deletable]="true" para habilitar o botão de editar/excluir em todos os registros da tabela:
+   * Dentro da tag `<datatable-server></datatable-server>` acrescente o `[editable]="true"` ou  [deletable]="true" para habilitar o botão de editar/excluir na tabela:
   
    ![image](https://github.com/user-attachments/assets/fe307fb4-a55e-4884-8824-b348874c169c)
 
-  
-**Resultado depois de ativar a configuração `[editable]="true"` ou  `[deletable]="true"` :**
+
+  **Resultado depois de ativar a configuração `[editable]="true"` ou  `[deletable]="true"` :**
  
-   ![image](https://github.com/user-attachments/assets/9944695e-1319-4b92-878c-46e9ff990473)
-
-## **4 - Pegar valores da linha do botão editar da tabela**
-  * Crie um método para pegar os valores da linha editada como mostra no exemplo:
+   ![image](https://github.com/user-attachments/assets/ab948d06-fa76-4a0f-9762-4db43ec2ccf1)
+ 
+  * Para editar ou excluir, basta você selecionar a linha e apertar no botão desejado:
     
-     ![image](https://github.com/user-attachments/assets/18c1102b-ad8f-4a10-80a8-cae8b2cc6113)
-
-  * Declare na tag `<datatable-server></datatable-server>`  (getRowSelect) e chame o método que acabamos de criar:
+    ![image](https://github.com/user-attachments/assets/d4dd4f36-4631-4579-9577-b2ae56560323)
+  
+  * Para pegar a linha selecionada com ação editar, coloque na tag `<datatable-server></datatable-server>` a propriedade `(getRowEdit)="editar($event)"`
     
-     ![image](https://github.com/user-attachments/assets/ac8efce4-82c7-47dd-a547-8b63919f91e8)
+   
+    ![image](https://github.com/user-attachments/assets/e1071884-2b01-4087-9f82-dc9cff157775)
 
+    ![image](https://github.com/user-attachments/assets/5847034a-7ccf-4c44-9e31-171a9cd42c7f)
 
   **Resultado depois de fazer a configuração:**
-    
-![image](https://github.com/user-attachments/assets/6e759e55-4390-444a-99e6-297e4e37646c)
+ 
+   ![image](https://github.com/user-attachments/assets/911b8cbf-eba4-4b0e-98ae-7da7253408d6)
 
-## 5 - Tradução do Header da tabela ag-server-grid com ngx-translate de acordo com o idioma escolhido:  
+  * Para pegar a linha para excluir, basta seleciona a linha desejada e apertar excluir:
+  
+   ![image](https://github.com/user-attachments/assets/97213cf5-bf8a-438e-bed2-10e1b2c5f5b3)
+
+  * Para pegar a linha selecionada com ação excluir, coloque na tag `<datatable-server></datatable-server>` a propriedade `(getRowExcluir)="excluir($event)"`
+  
+   
+    ![image](https://github.com/user-attachments/assets/b7401f40-e619-4b29-bf5f-df77df74ba32)
+
+   
+    ![image](https://github.com/user-attachments/assets/5388b96a-ea78-49d4-b84c-10207b4abbd7)
+
+  **Resultado depois de fazer a configuração:**
+   
+   ![image](https://github.com/user-attachments/assets/0a7d270b-aac4-4ced-992d-fb96250c0593)
+
+   * Caso deseje selecionar uma lista para excluir basta clicar **Ctrl + click** nas linhas desejadas 
+     
+     ![image](https://github.com/user-attachments/assets/3b766e25-1724-4002-84fa-294d9b0483c5)
+    
+   * Ou apertar **Ctrl + Shift + click** e marcar até a linha atual:
+     
+     ![image](https://github.com/user-attachments/assets/8d601dd2-db54-4cd6-912d-2c28f3e348d1)
+
+   * Para pegar a lista de itens selecionados coloque na tag `<datatable-server></datatable-server>` a propriedade `(getListExcluir)="listExcluir($event)"`
+       
+     ![image](https://github.com/user-attachments/assets/973d032c-5b3c-4ee4-97ed-820776c0c5ec)
+   
+     ![image](https://github.com/user-attachments/assets/89259f9b-9d9f-470e-8138-d31ec94cc72d)
+
+     **Resultado depois de fazer a configuração:**
+ 
+     ![image](https://github.com/user-attachments/assets/9a7b8e81-78e3-4490-ac95-aeb4a22cadb8)
+
+
+## 4 - Tradução do Header da tabela ag-server-grid com ngx-translate de acordo com o idioma escolhido:  
 
 * Faça a importação do `TranslateModule` e do `TranslateService` no componente:
 
@@ -117,19 +153,21 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
   -    Quando apertamos o botão para traduzir para o Inglês:
  
  ![image](https://github.com/user-attachments/assets/1473ea03-78fe-4c5e-998c-14f89d90465f)
-## 6 - Ordenação por coluna:
+
+## 5 - Ordenação por coluna:
  Na variável columnDef onde estão declarada as nossas colunas, basta colocar a propriedade sortBy:true na coluna que deseja ordenar ao carregar os dados:
   
  ![image](https://github.com/user-attachments/assets/c5ab936e-109e-47cc-93eb-988ab8ec248a)
-## 7 - Largura das colunas:
+
+## 6 - Largura das colunas:
   Na variável columnDef onde estão declarada as nossas colunas, basta colocar a propriedade minWidth para determinar o mínimo de largura de uma coluna ou declarar maxWidth para declarar qual é o máximo de largura da coluna:
  
 ![image](https://github.com/user-attachments/assets/7b199a33-45ea-4924-87d6-d8df9e7af714)
-## 8 - Formatação de Datas:
+## 7 - Formatação de Datas:
   Não é necessário fazer nenhuma configuração para formatar a data, pois o componente tem inteligência para identificar o formato de uma data e o formato de uma string. Sendo assim quando for identificado uma data, o componente irá formatar automaticamente:
 ![image](https://github.com/user-attachments/assets/0e99cd01-cbfc-46dd-9fb5-f75fd4916612)
 
-## 9 - Exportar tabela para CSV:
+## 8 - Exportar tabela para CSV:
   Basta ir no HTML e acionar na tag `<datatable-server></datatable-server>` [exportCsv]="true"  como demonstrado no exemplo abaixo:
 
 ![image](https://github.com/user-attachments/assets/322e2c2b-e11c-46ba-b5dc-5d16aa5b97b0)
@@ -144,7 +182,7 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
 
 Obs: O botão **Export CSV** gera o arquivo apenas com as informações que estão na tela, caso precise gerar o arquivo com todos os registros da base de dados, opte sempre fazer pelo back-end.
 
-## 10 - Paginação Server Side:
+## 9 - Paginação Server Side:
 * Para ativar a paginação basta ir até a tag `<datatable-server></datatable-server>` e acrescentar o `[pagination]="true"`
 ![image](https://github.com/user-attachments/assets/29922bca-cb62-4c88-ad76-7aebc0b63bf6)
 * Implemente essa variáveis:
@@ -225,7 +263,7 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
   ![image](https://github.com/user-attachments/assets/03303c4f-55b2-479e-b2f1-e4c18c2f0f66)
 
 
-## 11 - Campo de Pesquisa:
+## 10 - Campo de Pesquisa:
     
 * Para ativar o campo de pesquisa, basta colocar no HTML um campo de texto com uma variável para guardar o texto digitado pelo usuário:
         
@@ -244,7 +282,7 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
 
 **Obs:** O campo de pesquisa só irá funcionar em registros renderizados na tela.
 
-## 12 - Testes Unitários:
+## 11 - Testes Unitários:
   
 * Exemplo de teste unitário para testar os campos definidos no Header da tabela:
    

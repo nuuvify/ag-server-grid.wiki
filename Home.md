@@ -102,10 +102,34 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
 
      **Resultado depois de fazer a configuração:**
  
-     ![image](https://github.com/user-attachments/assets/9a7b8e81-78e3-4490-ac95-aeb4a22cadb8)
+      ![image](https://github.com/user-attachments/assets/9a7b8e81-78e3-4490-ac95-aeb4a22cadb8)
+     
+## 4 - Pegar linhas selecionadas na tabela:
 
+  * Caso necessite pegar 1 uma linha selecionada para fazer outro tipo de ação, basta colocar na tag `<datatable-server></datatable-server>`
+    `(getRowSelect)="getRow($event)"`  o evento será disparado assim que as linha for selecionada com double click:
+     
+   ![image](https://github.com/user-attachments/assets/f64d2ada-38af-453a-99fa-d7491e0396e4)
 
-## 4 - Tradução do Header da tabela ag-server-grid com ngx-translate de acordo com o idioma escolhido:  
+   ![image](https://github.com/user-attachments/assets/21a007bf-28d4-4cf3-874e-2415d0329f41)
+
+     **Resultado depois de fazer a configuração:**
+
+     ![image](https://github.com/user-attachments/assets/fda83482-7e6a-4dda-b224-002c861141af)
+    
+   * Caso necessite pegar  uma lista selecionada para fazer outro tipo de ação, basta colocar na tag `<datatable-server></datatable-server>`
+      `(getListSelect)="getList($event)"`  o evento será disparado assim que as linha forem selecionadas:
+      
+     ![image](https://github.com/user-attachments/assets/25388354-39f2-4af7-a87a-29ad2f6b8954)
+     
+     ![image](https://github.com/user-attachments/assets/be365b4e-60e4-4d67-9047-c50efea7073b)
+
+    
+    **Resultado depois de fazer a configuração:**
+
+     ![image](https://github.com/user-attachments/assets/b34ac1b2-bb07-4cf7-afca-bbe77fa26cda)
+
+## 5 - Tradução do Header da tabela ag-server-grid com ngx-translate de acordo com o idioma escolhido:  
 
 * Faça a importação do `TranslateModule` e do `TranslateService` no componente:
 
@@ -153,21 +177,19 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
   -    Quando apertamos o botão para traduzir para o Inglês:
  
  ![image](https://github.com/user-attachments/assets/1473ea03-78fe-4c5e-998c-14f89d90465f)
-
-## 5 - Ordenação por coluna:
+## 6 - Ordenação por coluna:
  Na variável columnDef onde estão declarada as nossas colunas, basta colocar a propriedade sortBy:true na coluna que deseja ordenar ao carregar os dados:
   
  ![image](https://github.com/user-attachments/assets/c5ab936e-109e-47cc-93eb-988ab8ec248a)
-
-## 6 - Largura das colunas:
+## 7 - Largura das colunas:
   Na variável columnDef onde estão declarada as nossas colunas, basta colocar a propriedade minWidth para determinar o mínimo de largura de uma coluna ou declarar maxWidth para declarar qual é o máximo de largura da coluna:
  
 ![image](https://github.com/user-attachments/assets/7b199a33-45ea-4924-87d6-d8df9e7af714)
-## 7 - Formatação de Datas:
+## 8 - Formatação de Datas:
   Não é necessário fazer nenhuma configuração para formatar a data, pois o componente tem inteligência para identificar o formato de uma data e o formato de uma string. Sendo assim quando for identificado uma data, o componente irá formatar automaticamente:
 ![image](https://github.com/user-attachments/assets/0e99cd01-cbfc-46dd-9fb5-f75fd4916612)
 
-## 8 - Exportar tabela para CSV:
+## 9 - Exportar tabela para CSV:
   Basta ir no HTML e acionar na tag `<datatable-server></datatable-server>` [exportCsv]="true"  como demonstrado no exemplo abaixo:
 
 ![image](https://github.com/user-attachments/assets/322e2c2b-e11c-46ba-b5dc-5d16aa5b97b0)
@@ -182,7 +204,7 @@ Configurações necessárias para que a tabela seja renderizada corretamente:
 
 Obs: O botão **Export CSV** gera o arquivo apenas com as informações que estão na tela, caso precise gerar o arquivo com todos os registros da base de dados, opte sempre fazer pelo back-end.
 
-## 9 - Paginação Server Side:
+## 10 - Paginação Server Side:
 * Para ativar a paginação basta ir até a tag `<datatable-server></datatable-server>` e acrescentar o `[pagination]="true"`
 ![image](https://github.com/user-attachments/assets/29922bca-cb62-4c88-ad76-7aebc0b63bf6)
 * Implemente essa variáveis:
@@ -263,7 +285,7 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
   ![image](https://github.com/user-attachments/assets/03303c4f-55b2-479e-b2f1-e4c18c2f0f66)
 
 
-## 10 - Campo de Pesquisa:
+## 11 - Campo de Pesquisa:
     
 * Para ativar o campo de pesquisa, basta colocar no HTML um campo de texto com uma variável para guardar o texto digitado pelo usuário:
         
@@ -282,7 +304,7 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
 
 **Obs:** O campo de pesquisa só irá funcionar em registros renderizados na tela.
 
-## 11 - Testes Unitários:
+## 12 - Testes Unitários:
   
 * Exemplo de teste unitário para testar os campos definidos no Header da tabela:
    

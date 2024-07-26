@@ -350,3 +350,58 @@ Depois de fazer toda a configuração da paginação, você verá um resultado c
         });
 
  **Obs:** Estes valores são fictícios, trocar conforme a sua tabela e seu teste unitário.
+
+## 13 - Botões na tabela:
+
+ * Dentro da variável colDef,  basta você colocar `showButton:true` e colocar as configurações necessárias do botão para personalização, siga o exemplo
+     a seguir:
+     
+    ![image](https://github.com/user-attachments/assets/ffaee4aa-0cd5-45e0-9c54-326ec9299b6b)
+
+**Resultado depois de fazer a configuração:**
+   
+  ![image](https://github.com/user-attachments/assets/4be57907-f29a-4ea8-a956-7d6dc6bc50b0)
+
+ **obs:** Para fazer a personalização dos botões você pode usar classes no bootstrap ou fazer a própria estilização e chamar a classe dentro da configuração class.
+
+ * Para recuperar a linha no click do botão dentro da tabela, basta colocar dentro da tag `<datatable-server></datatable-server>` `(getRowBtn)="getValuesBtn($event)"`
+   
+  ![image](https://github.com/user-attachments/assets/b7a022e2-0caf-449d-b11a-e1722be801ce)
+  
+  ![image](https://github.com/user-attachments/assets/47bc6cb3-f5c4-4e31-933d-5a6ff2f6fe50)
+ 
+**Resultado depois de fazer a configuração:**
+ 
+  ![image](https://github.com/user-attachments/assets/943a82a0-1f3c-410a-9492-2106ae875307)
+
+## 14 - Personalização dos botões: 
+      
+  * Para fazer as configurações dos botões que ficam acima da tabela, basta chamar as configurações abaixo dentro da tag `<datatable-server></datatable-server>`  `[configBtnEdit]="configBtnEdit()" ` `[configBtnDelete]="configBtnDelete()"` `[configBtnCsv]="configBtnCsv()"`: 
+    
+**Exemplo de personalização:**
+     
+        configBtnEdit():ConfigButton{
+          return {
+            text:'Editar',
+            icon: 'bi bi-pencil-square',
+            class: 'btn btn-warning'
+          }
+        }
+
+        configBtnDelete():ConfigButton{
+          return {
+            text:'Deletar',
+            icon: 'bi bi-x-circle',
+            class: 'btn btn-danger'
+          }
+        }
+  
+
+        configBtnCsv():ConfigButton{
+          return {
+            icon: 'bi bi-filetype-csv',
+            class: 'btn btn-ligh'
+          }
+        }
+    
+ *Obs: O resultado será semelhante ao estilo dos botões da tabela  
